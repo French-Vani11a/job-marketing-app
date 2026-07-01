@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(chromium-cli --help)",
+      "Bash(npm ls *)",
+      "Bash(npx --no-install playwright --version)",
+      "Bash(npx playwright *)",
+      "Bash(node \"C:/Users/Taonga/AppData/Local/Temp/claude/c--Job-marketing-app/537dab11-fb28-4edf-9268-af03b709d09f/scratchpad/screenshot.mjs\")",
+      "Bash(cp \"C:/Users/Taonga/AppData/Local/Temp/claude/c--Job-marketing-app/537dab11-fb28-4edf-9268-af03b709d09f/scratchpad/screenshot.mjs\" ./screenshot.tmp.mjs)",
+      "Bash(node screenshot.tmp.mjs)",
+      "Bash(cp \"C:/Users/Taonga/AppData/Local/Temp/claude/c--Job-marketing-app/537dab11-fb28-4edf-9268-af03b709d09f/scratchpad/mobile-nav.mjs\" ./mobile-nav.tmp.mjs)",
+      "Bash(node mobile-nav.tmp.mjs)",
+      "Bash(cp \"C:/Users/Taonga/AppData/Local/Temp/claude/c--Job-marketing-app/537dab11-fb28-4edf-9268-af03b709d09f/scratchpad/faq-check.mjs\" ./faq-check.tmp.mjs)",
+      "Bash(node faq-check.tmp.mjs)",
+      "Bash(rm -f screenshot.tmp.mjs mobile-nav.tmp.mjs faq-check.tmp.mjs)",
+      "Bash(npm uninstall *)",
+      "Bash(pkill -f \"vite\")"
+    ]
+  }
+}
