@@ -7,6 +7,7 @@ import Button from '../components/Button'
 import FormInput from '../components/FormInput'
 import FormTextarea from '../components/FormTextarea'
 import WhatsAppButton from '../components/WhatsAppButton'
+import InnerPageHero, { PageAccent } from '../components/InnerPageHero'
 import { validateContactForm, type FieldErrors } from '../utils/validation'
 import { submitForm } from '../utils/submitForm'
 import { WHATSAPP_MESSAGES, whatsappNumber } from '../utils/whatsapp'
@@ -82,49 +83,44 @@ export default function Contact() {
   }
 
   return (
-    <div>
-      <section className="bg-royal-light">
-        <div className="mx-auto max-w-screen-xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-royal shadow-sm">
-            Contact Us
-          </span>
-          <h1 className="mx-auto mt-5 max-w-2xl text-3xl font-bold text-gray-900 sm:text-4xl">
-            We&apos;d Love to Hear From You
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-gray-500">
-            Whether you&apos;re a job seeker or an employer, reach out and our team will respond
-            promptly.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <WhatsAppButton message={WHATSAPP_MESSAGES.general} />
-          </div>
-        </div>
-      </section>
+    <div className="overflow-hidden bg-slate-950">
+      <InnerPageHero
+        eyebrow="Contact Us"
+        title="We'd Love to Hear From You"
+        subtitle="Whether you're a job seeker or an employer, reach out and our team will respond promptly."
+        accent="blue"
+      >
+        <WhatsAppButton message={WHATSAPP_MESSAGES.general} />
+      </InnerPageHero>
 
-      <section className="section">
-        <SectionHeader eyebrow="Get in Touch" title="Reach Us Directly" />
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#101827_0%,#152033_100%)] py-14 sm:py-20">
+        <PageAccent variant="bubbles" position="left" />
+        <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
+        <SectionHeader eyebrow="Get in Touch" title="Reach Us Directly" className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-blue-100" />
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {CONTACT_CARDS.map((item) => (
-            <Card key={item.title} className="p-6 text-center">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-royal-light">
-                <item.icon size={20} className="text-royal" />
+            <Card key={item.title} className="border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15">
+                <item.icon size={20} className="text-blue-200" />
               </div>
-              <h3 className="mt-4 text-sm font-semibold text-gray-900">{item.title}</h3>
+              <h3 className="mt-4 text-sm font-semibold text-white">{item.title}</h3>
               {item.lines.map((line) => (
-                <p key={line} className="mt-1 text-sm text-gray-500">
+                <p key={line} className="mt-1 text-sm text-slate-300">
                   {line}
                 </p>
               ))}
             </Card>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-screen-xl px-4 sm:px-6">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#152033_0%,#0f172a_100%)] py-14 sm:py-20">
+        <PageAccent variant="network" position="right" />
+        <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-5">
             <div className="lg:col-span-3">
-              <Card className="p-6 sm:p-10">
+              <Card className="border-white/60 bg-white/95 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-10">
                 <h2 className="text-xl font-bold text-gray-900">Send Us a Message</h2>
                 <p className="mt-1.5 text-sm text-gray-500">
                   Fields marked with <span className="text-danger">*</span> are required.
@@ -210,26 +206,26 @@ export default function Contact() {
             </div>
 
             <div className="space-y-6 lg:col-span-2">
-              <Card className="p-7">
+              <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur">
                 <div className="flex items-center gap-2.5">
-                  <Clock size={18} className="text-royal" />
-                  <h3 className="text-base font-semibold text-gray-900">Business Hours</h3>
+                  <Clock size={18} className="text-blue-200" />
+                  <h3 className="text-base font-semibold text-white">Business Hours</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5">
                   {BUSINESS_HOURS.map((item) => (
-                    <li key={item.day} className="flex justify-between text-sm text-gray-500">
+                    <li key={item.day} className="flex justify-between text-sm text-slate-300">
                       <span>{item.day}</span>
-                      <span className="font-medium text-gray-700">{item.hours}</span>
+                      <span className="font-medium text-white">{item.hours}</span>
                     </li>
                   ))}
                 </ul>
               </Card>
 
-              <Card className="bg-emerald-light p-7">
-                <h3 className="text-base font-semibold text-gray-900">Prefer WhatsApp?</h3>
-                <p className="mt-2 text-sm text-gray-600">
+              <Card className="border-emerald/20 bg-emerald/15 p-7 shadow-xl shadow-emerald/10 backdrop-blur">
+                <h3 className="text-base font-semibold text-white">Prefer WhatsApp?</h3>
+                <p className="mt-2 text-sm text-slate-300">
                   Message us directly at{' '}
-                  <span className="font-medium text-gray-800">+{whatsappNumber || '263XXXXXXXXX'}</span>{' '}
+                  <span className="font-medium text-white">+{whatsappNumber || '263XXXXXXXXX'}</span>{' '}
                   for a quick response.
                 </p>
                 <div className="mt-4">

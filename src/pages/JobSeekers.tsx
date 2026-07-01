@@ -16,6 +16,7 @@ import FormTextarea from '../components/FormTextarea'
 import FormSelect from '../components/FormSelect'
 import FileUpload from '../components/FileUpload'
 import WhatsAppButton from '../components/WhatsAppButton'
+import InnerPageHero, { PageAccent } from '../components/InnerPageHero'
 import { validateJobSeekerForm, type FieldErrors } from '../utils/validation'
 import { submitForm } from '../utils/submitForm'
 import { WHATSAPP_MESSAGES } from '../utils/whatsapp'
@@ -112,43 +113,38 @@ export default function JobSeekers() {
   }
 
   return (
-    <div>
-      <section className="bg-royal-light">
-        <div className="mx-auto max-w-screen-xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-royal shadow-sm">
-            Job Seekers
-          </span>
-          <h1 className="mx-auto mt-5 max-w-2xl text-3xl font-bold text-gray-900 sm:text-4xl">
-            Looking for Employment?
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-gray-500">
-            Submit your details and CV, and our recruitment team will contact you when suitable
-            opportunities become available.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <WhatsAppButton message={WHATSAPP_MESSAGES.jobSeeker} label="Enquire on WhatsApp" />
-          </div>
-        </div>
-      </section>
+    <div className="overflow-hidden bg-slate-950">
+      <InnerPageHero
+        eyebrow="Job Seekers"
+        title="Looking for Employment?"
+        subtitle="Submit your details and CV, and our recruitment team will contact you when suitable opportunities become available."
+        accent="blue"
+      >
+        <WhatsAppButton message={WHATSAPP_MESSAGES.jobSeeker} label="Enquire on WhatsApp" />
+      </InnerPageHero>
 
-      <section className="section">
-        <SectionHeader eyebrow="Why Submit Your Details" title="Benefits for Job Seekers" />
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#101827_0%,#152033_100%)] py-14 sm:py-20">
+        <PageAccent variant="network" position="left" />
+        <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
+        <SectionHeader eyebrow="Why Submit Your Details" title="Benefits for Job Seekers" className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-blue-100" />
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((benefit) => (
-            <Card key={benefit.title} className="p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-light">
-                <benefit.icon size={20} className="text-emerald-hover" />
+            <Card key={benefit.title} className="border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald/15">
+                <benefit.icon size={20} className="text-emerald-200" />
               </div>
-              <h3 className="mt-4 text-sm font-semibold text-gray-900">{benefit.title}</h3>
-              <p className="mt-1.5 text-sm text-gray-500">{benefit.text}</p>
+              <h3 className="mt-4 text-sm font-semibold text-white">{benefit.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-300">{benefit.text}</p>
             </Card>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-screen-md px-4 sm:px-6">
-          <Card className="p-6 sm:p-10">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#152033_0%,#0f172a_100%)] py-14 sm:py-20">
+        <PageAccent variant="badge" position="right" />
+        <div className="relative mx-auto max-w-screen-md px-4 sm:px-6">
+          <Card className="border-white/60 bg-white/95 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-10">
             <h2 className="text-xl font-bold text-gray-900">Submit Your Details</h2>
             <p className="mt-1.5 text-sm text-gray-500">
               Fields marked with <span className="text-danger">*</span> are required.

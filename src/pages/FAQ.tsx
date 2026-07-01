@@ -4,6 +4,7 @@ import FAQAccordion from '../components/FAQAccordion'
 import WhatsAppButton from '../components/WhatsAppButton'
 import Button from '../components/Button'
 import { WHATSAPP_MESSAGES } from '../utils/whatsapp'
+import InnerPageHero, { PageAccent } from '../components/InnerPageHero'
 
 const FAQ_ITEMS = [
   {
@@ -55,30 +56,25 @@ const FAQ_ITEMS = [
 
 export default function FAQ() {
   return (
-    <div>
-      <section className="bg-royal-light">
-        <div className="mx-auto max-w-screen-xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-royal shadow-sm">
-            FAQ
-          </span>
-          <h1 className="mx-auto mt-5 max-w-2xl text-3xl font-bold text-gray-900 sm:text-4xl">
-            Frequently Asked Questions
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-gray-500">
-            Answers to common questions from job seekers and employers.
-          </p>
-        </div>
-      </section>
+    <div className="overflow-hidden bg-slate-950">
+      <InnerPageHero
+        eyebrow="FAQ"
+        title="Frequently Asked Questions"
+        subtitle="Answers to common questions from job seekers and employers."
+        accent="blue"
+      />
 
-      <section className="section max-w-screen-md">
-        <Card className="px-6 sm:px-8">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#101827_0%,#0f172a_55%,#020617_100%)] py-14 sm:py-20">
+        <PageAccent variant="bubbles" position="right" />
+        <div className="relative mx-auto max-w-screen-md px-4 sm:px-6">
+        <Card className="border-white/10 bg-white/[0.08] px-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:px-8 [&_button]:text-white [&_p]:text-slate-300">
           <FAQAccordion items={FAQ_ITEMS} />
         </Card>
 
-        <Card className="mt-10 flex flex-col items-center gap-4 p-8 text-center sm:flex-row sm:justify-between sm:text-left">
+        <Card className="mt-10 flex flex-col items-center gap-4 border-white/10 bg-white/[0.08] p-8 text-center shadow-xl shadow-black/10 backdrop-blur sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <SectionHeader title="Still have questions?" align="left" />
-            <p className="mt-2 text-sm text-gray-500">
+            <SectionHeader title="Still have questions?" align="left" className="[&_h2]:text-white" />
+            <p className="mt-2 text-sm text-slate-300">
               Reach out to our team directly and we&apos;ll be happy to help.
             </p>
           </div>
@@ -89,6 +85,7 @@ export default function FAQ() {
             <WhatsAppButton message={WHATSAPP_MESSAGES.general} />
           </div>
         </Card>
+        </div>
       </section>
     </div>
   )
