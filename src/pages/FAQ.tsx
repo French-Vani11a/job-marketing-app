@@ -15,7 +15,7 @@ const FAQ_ITEMS = [
   {
     question: 'How do I submit my CV?',
     answer:
-      'Visit our Job Seekers page, fill in the form with your details, and upload your CV in PDF, DOC, or DOCX format. You can also send your CV to us directly via WhatsApp.',
+      'Visit our Job Seekers page and fill in the form with your details, then send your CV to us directly on WhatsApp or by email so we can attach it to your application.',
   },
   {
     question: 'How long does it take to be contacted?',

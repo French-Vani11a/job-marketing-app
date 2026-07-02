@@ -6,6 +6,7 @@ import {
   Eye,
   Gauge,
   Network,
+  Send,
   ShieldCheck,
 } from 'lucide-react'
 import Card from '../components/Card'
@@ -14,7 +15,6 @@ import Button from '../components/Button'
 import FormInput from '../components/FormInput'
 import FormTextarea from '../components/FormTextarea'
 import FormSelect from '../components/FormSelect'
-import FileUpload from '../components/FileUpload'
 import WhatsAppButton from '../components/WhatsAppButton'
 import InnerPageHero, { PageAccent } from '../components/InnerPageHero'
 import { validateJobSeekerForm, type FieldErrors } from '../utils/validation'
@@ -62,7 +62,6 @@ const INITIAL_VALUES = {
   skills: '',
   expectedSalary: '',
   availability: '',
-  cv: null as File | null,
   message: '',
   consent: false,
 }
@@ -102,7 +101,6 @@ export default function JobSeekers() {
     formData.append('message', values.message)
     formData.append('_subject', `New Job Seeker Application: ${values.fullName}`)
     formData.append('subject', `New Job Seeker Application: ${values.fullName}`)
-    if (values.cv) formData.append('cv', values.cv)
 
     try {
       await submitForm(
@@ -124,7 +122,7 @@ export default function JobSeekers() {
       <InnerPageHero
         eyebrow="Job Seekers"
         title="Looking for Employment?"
-        subtitle="Submit your details and CV, and our recruitment team will contact you when suitable opportunities become available."
+        subtitle="Submit your details below, then send us your CV on WhatsApp or email, and our recruitment team will contact you when suitable opportunities become available."
         accent="blue"
       >
         <WhatsAppButton message={WHATSAPP_MESSAGES.jobSeeker} label="Enquire on WhatsApp" />
@@ -285,13 +283,23 @@ export default function JobSeekers() {
                 />
               </div>
 
-              <FileUpload
-                label="Upload CV"
-                name="cv"
-                value={values.cv}
-                onChange={(file) => updateField('cv', file)}
-                error={errors.cv}
-              />
+              <div className="rounded-lg border border-royal/20 bg-royal-light p-4">
+                <p className="flex items-start gap-2 text-sm text-gray-700">
+                  <Send size={16} className="mt-0.5 shrink-0 text-royal" />
+                  <span>
+                    <strong className="font-semibold text-gray-900">Have a CV?</strong> Submit
+                    this form first, then send your CV to us directly on WhatsApp or by email so
+                    we can attach it to your application.
+                  </span>
+                </p>
+                <div className="mt-3">
+                  <WhatsAppButton
+                    message={WHATSAPP_MESSAGES.jobSeeker}
+                    label="Send CV on WhatsApp"
+                    variant="pill"
+                  />
+                </div>
+              </div>
 
               <FormTextarea
                 label="Additional Message"

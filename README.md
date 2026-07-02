@@ -30,10 +30,17 @@ message us on WhatsApp" error instead of submitting. Follow the steps below to m
 ## Setting Up the Forms
 
 There are three forms on the site (Job Seeker, Employer, Contact), each posting to its own
-endpoint so submissions land in separate inboxes/tables. Any service that accepts a
-`multipart/form-data` POST works — the CV upload on the Job Seeker form requires
-`multipart/form-data` support specifically (not just JSON), so double-check that before picking
-a provider.
+endpoint so submissions land in separate inboxes/tables. All three forms only send text fields —
+there's no file upload anywhere on the site anymore (see the CV note below), so any provider
+that accepts a plain form POST works, no special file-handling support required.
+
+**Note on CVs:** the Job Seeker form used to have a CV file upload, but Web3Forms' free plan
+rejects any submission that includes a file attachment outright ("You are trying to use a Pro
+feature") rather than just capping file size — so it was removed. The form now asks job seekers
+to send their CV separately via WhatsApp or email after submitting their details (see the
+callout on the Job Seekers page, right where the upload field used to be). If you upgrade to
+Web3Forms Pro, or switch providers to one with free-tier file support (e.g. Formspree), you can
+reintroduce a file field in `JobSeekers.tsx` and re-add file validation to `validation.ts`.
 
 ### Option A: Web3Forms (what this project is configured for)
 
@@ -60,17 +67,16 @@ codebase already sends that access key automatically when it's set — see `subm
    VITE_EMPLOYER_ACCESS_KEY=your-employer-access-key
    VITE_CONTACT_ACCESS_KEY=your-contact-access-key
    ```
-4. **File uploads (CV):** Web3Forms accepts file attachments sent as `multipart/form-data`
-   (which is what the Job Seeker form already sends) with a per-file size limit — check the
-   current limit on their site before launch, and keep the site's own upload limit
-   (`MAX_FILE_SIZE_MB` in `src/utils/validation.ts`, currently 5MB) at or below it so oversized
-   files are rejected client-side with a clear message instead of failing at Web3Forms.
-5. Each submission arrives by email with a subject line built from the form's own fields (see
+4. Each submission arrives by email with a subject line built from the form's own fields (see
    the `subject` field appended in each page's submit handler) — no extra dashboard
    configuration needed.
-6. Optional: Web3Forms supports hCaptcha spam protection and custom redirect/auto-response
+5. Optional: Web3Forms supports hCaptcha spam protection and custom redirect/auto-response
    emails — configurable from their site if you want them later; neither is required for the
    forms to work.
+6. **Do not attach a file field to any form while on the free plan** — Web3Forms rejects the
+   entire submission (`400 Bad Request`, "You are trying to use a Pro feature") if a
+   `multipart/form-data` request includes a file part, even an empty/unused one in some cases.
+   Text-only fields (which is everything the site currently sends) are unaffected.
 
 ### Option B: Formspree
 
@@ -86,22 +92,19 @@ codebase already sends that access key automatically when it's set — see `subm
    VITE_EMPLOYER_FORM_ENDPOINT=https://formspree.io/f/yyyyyyyy
    VITE_CONTACT_FORM_ENDPOINT=https://formspree.io/f/zzzzzzzz
    ```
-4. **File uploads (CV):** Formspree supports file attachments, but free-tier plans cap submission
-   count and total attachment storage per month. Check your plan's current limits in the
-   Formspree dashboard before launch — if you expect high volume, a paid plan may be needed so
-   CVs aren't silently dropped once a limit is hit.
-5. In each form's Formspree dashboard settings, confirm the notification email address(es) are
+4. In each form's Formspree dashboard settings, confirm the notification email address(es) are
    correct, and consider enabling reCAPTCHA/honeypot spam protection (Formspree has this
    built in under form settings).
-6. Submit a test entry from the live site once deployed and confirm it arrives in your inbox
-   with the CV attached before considering the form "done."
+5. Submit a test entry from the live site once deployed and confirm it arrives in your inbox
+   before considering the form "done." Formspree's free tier does support file attachments if
+   you reintroduce the CV upload field later — unlike Web3Forms, it isn't gated behind a paid
+   plan, though submission/storage limits still apply.
 
 ### Option C: Getform
 
 1. Create an account at [getform.io](https://getform.io) and create a form endpoint per use case.
 2. Copy each form's unique endpoint URL into the matching `.env` variable (leave the
    `VITE_*_ACCESS_KEY` vars blank — those are Web3Forms-only).
-3. Getform supports file uploads; verify the current free-tier submission/storage limits.
 
 ### Validating your setup locally
 
@@ -182,8 +185,8 @@ contents of `dist/` — the build output is fully static HTML/CSS/JS with no ser
 
 ## Post-Deploy Checklist
 
-- [ ] Submit each of the three forms (Job Seeker with a CV attached, Employer, Contact) on the
-      live site and confirm submissions arrive in your form provider's dashboard/inbox.
+- [ ] Submit each of the three forms (Job Seeker, Employer, Contact) on the live site and
+      confirm submissions arrive in your form provider's dashboard/inbox.
 - [ ] Click every WhatsApp button and confirm it opens WhatsApp with the correct pre-filled
       message and the correct phone number.
 - [ ] Check the site on an actual mobile phone, not just a resized browser window.

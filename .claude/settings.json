@@ -43,7 +43,14 @@
       "Bash(curl -s -D - -o /dev/null -X OPTIONS https://api.web3forms.com/submit -H 'Origin: http://localhost:5173' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: accept,content-type' -H 'User-Agent: Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36')",
       "Bash(node debug-submit2.tmp.mjs)",
       "Bash(node debug-submit3.tmp.mjs)",
-      "Bash(rm -f debug-submit.tmp.mjs debug-submit2.tmp.mjs debug-submit3.tmp.mjs)"
+      "Bash(rm -f debug-submit.tmp.mjs debug-submit2.tmp.mjs debug-submit3.tmp.mjs)",
+      "Bash(echo \"%PDF-1.4 dummy test file content\")",
+      "Bash(curl -s -D - -X POST https://api.web3forms.com/submit -H 'Origin: http://localhost:5173' -H 'Accept: application/json' -H 'User-Agent: Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36' -F access_key=473c7a4e-ac02-417f-8619-c868a0582b2a -F 'full_name=Tapiwa Nyogo' -F phone=+263772621850 -F email=dababyt1@gmail.com -F location=harare -F 'position=Sales rep' -F qualification=Diploma -F 'experience=i havent worked before ndichiri uxul but ndikuda basa bigtime maBoss' -F 'skills=ndogona zvese' -F expected_salary=100 -F availability=Immediate -F 'message=something random' -F '_subject=New Job Seeker Application: Tapiwa Nyogo' -F 'subject=New Job Seeker Application: Tapiwa Nyogo' -F 'cv=@/tmp/test-cv.pdf;type=application/pdf')",
+      "Bash(curl -s -D - -X POST https://api.web3forms.com/submit -H 'Origin: http://localhost:5173' -H 'Accept: application/json' -H 'User-Agent: Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36' -F access_key=473c7a4e-ac02-417f-8619-c868a0582b2a -F 'full_name=Tapiwa Nyogo' -F phone=+263772621850 -F email=dababyt1@gmail.com -F location=harare -F 'position=Sales rep' -F qualification=Diploma -F 'experience=i havent worked before ndichiri uxul but ndikuda basa bigtime maBoss' -F 'skills=ndogona zvese' -F expected_salary=100 -F availability=Immediate -F 'message=something random' -F '_subject=New Job Seeker Application: Tapiwa Nyogo' -F 'subject=New Job Seeker Application: Tapiwa Nyogo' -F 'cv=@C:/Users/Taonga/AppData/Local/Temp/claude/c--Job-marketing-app/537dab11-fb28-4edf-9268-af03b709d09f/scratchpad/test-cv.pdf;type=application/pdf')",
+      "Bash(node verify-final.tmp.mjs)",
+      "Bash(rm -f verify-final.tmp.mjs)",
+      "Bash(node verify-cards.tmp.mjs)",
+      "Bash(rm -f verify-cards.tmp.mjs)"
     ]
   }
 }

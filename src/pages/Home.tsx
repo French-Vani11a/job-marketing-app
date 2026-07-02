@@ -266,22 +266,22 @@ export default function Home() {
           </div>
 
           <div className="relative grid gap-5 sm:grid-cols-2">
-            <Card className="relative z-10 flex flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-none sm:backdrop-blur-xl">
+            <Card className="relative z-10 flex h-full flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-none sm:backdrop-blur-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-royal text-white shadow-lg shadow-royal/25">
                 <Users size={22} />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-white">I am looking for a job</h3>
                 <p className="mt-1.5 text-sm text-slate-300">
-                  Submit your details and CV so our team can match you with the right role.
+                  Submit your details so our team can match you with the right role.
                 </p>
               </div>
-              <Button to="/job-seekers" variant="primary" fullWidth icon={<ArrowRight size={16} />} iconPosition="right">
+              <Button to="/job-seekers" variant="primary" fullWidth icon={<ArrowRight size={16} />} iconPosition="right" className="mt-auto">
                 Find a Job
               </Button>
             </Card>
 
-            <Card className="relative z-10 flex flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-none sm:mt-8 sm:backdrop-blur-xl">
+            <Card className="relative z-10 flex h-full flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-none sm:backdrop-blur-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald text-white shadow-lg shadow-emerald/25">
                 <Building2 size={22} />
               </div>
@@ -291,7 +291,7 @@ export default function Home() {
                   Send us your staffing requirements and we&apos;ll source suitable candidates.
                 </p>
               </div>
-              <Button to="/employers" variant="whatsapp" fullWidth icon={<ArrowRight size={16} />} iconPosition="right">
+              <Button to="/employers" variant="whatsapp" fullWidth icon={<ArrowRight size={16} />} iconPosition="right" className="mt-auto">
                 Hire Employees
               </Button>
             </Card>
@@ -317,7 +317,7 @@ export default function Home() {
               </h3>
               <ol className="mt-6 space-y-6">
                 {[
-                  { title: 'Submit Your Details', text: 'Fill out our job seeker form and upload your CV.' },
+                  { title: 'Submit Your Details', text: 'Fill out our job seeker form, then send your CV via WhatsApp.' },
                   { title: 'We Review Your Profile', text: 'Our team assesses your skills, experience, and preferences.' },
                   { title: 'We Match You to Roles', text: 'We connect you with employers looking for your profile.' },
                   { title: 'We Contact You', text: 'When a suitable opportunity comes up, we reach out directly.' },
