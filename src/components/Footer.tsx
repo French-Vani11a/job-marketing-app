@@ -16,9 +16,9 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-gray-100 bg-white">
-      <div className="mx-auto max-w-screen-xl px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+      <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          <div className="col-span-2 lg:col-span-2">
             <Link to="/" className="flex items-center gap-2">
               <img src="/logo.png" alt="ProLink Recruitment" className="h-8 w-8" />
               <span className="text-base font-bold text-gray-900">
@@ -33,7 +33,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold text-gray-900">Quick Links</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2">
               {QUICK_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="text-sm text-gray-500 hover:text-royal">
@@ -44,36 +44,29 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-gray-900">Contact</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-gray-500">
-              <li className="flex items-start gap-2">
+            <ul className="mt-3 space-y-2 text-sm text-gray-500">
+              <li className="flex min-w-0 items-start gap-2">
                 <Phone size={15} className="mt-0.5 shrink-0 text-emerald" />
-                <span>+263 77 123 4567</span>
+                <span className="min-w-0 break-words">+263 77 123 4567</span>
               </li>
-              <li className="flex items-start gap-2">
+              <li className="flex min-w-0 items-start gap-2">
                 <Mail size={15} className="mt-0.5 shrink-0 text-emerald" />
-                <span>info@prolinkrecruitment.com</span>
+                <span className="min-w-0 break-words">info@prolinkrecruitment.com</span>
               </li>
-              <li className="flex items-start gap-2">
+              <li className="flex min-w-0 items-start gap-2">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-emerald" />
-                <span>Harare, Zimbabwe</span>
+                <span className="min-w-0 break-words">Harare, Zimbabwe</span>
               </li>
             </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900">Talk to Us</h3>
-            <p className="mt-4 text-sm text-gray-500">
-              Have a question? Reach us instantly on WhatsApp.
-            </p>
-            <div className="mt-4">
+            <div className="mt-3">
               <WhatsAppButton message={WHATSAPP_MESSAGES.general} label="Chat with Us" />
             </div>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-gray-100 pt-6 text-center text-xs text-gray-400">
+        <div className="mt-6 border-t border-gray-100 pt-4 text-center text-xs text-gray-400">
           © {year} ProLink Recruitment. All rights reserved.
         </div>
       </div>

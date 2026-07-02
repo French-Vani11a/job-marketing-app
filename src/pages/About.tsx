@@ -56,7 +56,7 @@ export default function About() {
               every introduction we make is a suitable one.
             </p>
           </div>
-          <Card className="border-white/10 bg-white/[0.08] p-8 shadow-2xl shadow-black/20 backdrop-blur-xl">
+          <Card className="border-white/10 bg-white/[0.08] p-8 shadow-2xl shadow-black/20 backdrop-blur-none sm:backdrop-blur-xl">
             <h3 className="text-base font-semibold text-white">What We Do</h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
               <li className="flex gap-2.5">
@@ -85,7 +85,7 @@ export default function About() {
         <PageAccent variant="badge" position="right" />
         <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
           <div className="grid gap-6 sm:grid-cols-3">
-            <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur">
+            <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15">
                 <Target size={20} className="text-blue-200" />
               </div>
@@ -95,7 +95,7 @@ export default function About() {
                 reliable teams through a trustworthy recruitment process.
               </p>
             </Card>
-            <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur">
+            <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald/15">
                 <Eye size={20} className="text-emerald-200" />
               </div>
@@ -105,7 +105,7 @@ export default function About() {
                 the industries we serve.
               </p>
             </Card>
-            <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur">
+            <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15">
                 <Compass size={20} className="text-blue-200" />
               </div>
@@ -124,7 +124,7 @@ export default function About() {
         <SectionHeader eyebrow="Our Values" title="What Guides Our Work" className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-emerald-100" />
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((value) => (
-            <Card key={value.title} className="border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur">
+            <Card key={value.title} className="border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
               <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15">
                 <value.icon size={20} className="text-blue-200" />
               </div>
@@ -143,7 +143,7 @@ export default function About() {
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step, index) => (
               <div key={step.title} className="relative">
-                <Card className="h-full border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur">
+                <Card className="h-full border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
                   <span className="text-xs font-semibold uppercase tracking-wide text-blue-200">
                     Step {index + 1}
                   </span>
@@ -162,7 +162,7 @@ export default function About() {
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0f172a_0%,#020617_100%)] py-14 sm:py-20">
         <PageAccent variant="badge" position="center" />
         <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
-        <Card className="grid gap-8 border-white/10 bg-white/[0.08] p-8 shadow-2xl shadow-black/20 backdrop-blur-xl lg:grid-cols-2 lg:items-center lg:p-12">
+        <Card className="grid gap-8 border-white/10 bg-white/[0.08] p-8 shadow-2xl shadow-black/20 backdrop-blur-none sm:backdrop-blur-xl lg:grid-cols-2 lg:items-center lg:p-12">
           <div>
             <SectionHeader eyebrow="Why Clients Trust Us" title="Built on Relationships, Not Just Placements" align="left" className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-blue-100" />
             <p className="mt-4 text-sm leading-relaxed text-slate-300">

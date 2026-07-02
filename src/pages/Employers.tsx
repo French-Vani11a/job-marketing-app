@@ -10,7 +10,7 @@ import FormSelect from '../components/FormSelect'
 import WhatsAppButton from '../components/WhatsAppButton'
 import InnerPageHero, { PageAccent } from '../components/InnerPageHero'
 import { validateEmployerForm, type FieldErrors } from '../utils/validation'
-import { submitForm } from '../utils/submitForm'
+import { FormNotConfiguredError, submitForm } from '../utils/submitForm'
 import { WHATSAPP_MESSAGES } from '../utils/whatsapp'
 
 const BENEFITS = [
@@ -67,6 +67,7 @@ export default function Employers() {
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<Status>('idle')
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   function updateField<K extends keyof typeof INITIAL_VALUES>(key: K, value: (typeof INITIAL_VALUES)[K]) {
     setValues((prev) => ({ ...prev, [key]: value }))
@@ -96,14 +97,20 @@ export default function Employers() {
     formData.append('start_date', values.startDate)
     formData.append('additional_notes', values.additionalNotes)
     formData.append('_subject', `New Staffing Request: ${values.companyName}`)
+    formData.append('subject', `New Staffing Request: ${values.companyName}`)
 
     try {
-      await submitForm(import.meta.env.VITE_EMPLOYER_FORM_ENDPOINT, formData)
+      await submitForm(
+        import.meta.env.VITE_EMPLOYER_FORM_ENDPOINT,
+        formData,
+        import.meta.env.VITE_EMPLOYER_ACCESS_KEY,
+      )
       setStatus('success')
       setValues(INITIAL_VALUES)
       setErrors({})
-    } catch {
+    } catch (err) {
       setStatus('error')
+      setErrorMessage(err instanceof FormNotConfiguredError ? err.message : null)
     }
   }
 
@@ -118,13 +125,14 @@ export default function Employers() {
         <WhatsAppButton message={WHATSAPP_MESSAGES.employer} label="Enquire on WhatsApp" />
       </InnerPageHero>
 
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#101827_0%,#152033_100%)] py-14 sm:py-20">
+      <div className="flex flex-col">
+      <section className="relative order-2 overflow-hidden bg-[linear-gradient(180deg,#101827_0%,#152033_100%)] py-14 sm:order-1 sm:py-20">
         <PageAccent variant="network" position="right" />
         <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
         <SectionHeader eyebrow="Why Use Our Agency" title="Benefits for Employers" className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-emerald-100" />
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map((benefit) => (
-            <Card key={benefit.title} className="border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur">
+            <Card key={benefit.title} className="border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15">
                 <benefit.icon size={20} className="text-blue-200" />
               </div>
@@ -136,10 +144,10 @@ export default function Employers() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#152033_0%,#0f172a_100%)] py-14 sm:py-20">
+      <section className="relative order-1 overflow-hidden bg-[linear-gradient(180deg,#152033_0%,#0f172a_100%)] py-14 sm:order-2 sm:py-20">
         <PageAccent variant="badge" position="left" />
         <div className="relative mx-auto max-w-screen-md px-4 sm:px-6">
-          <Card className="border-white/60 bg-white/95 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-10">
+          <Card className="border-white/60 bg-white/95 p-6 shadow-2xl shadow-black/20 sm:p-10">
             <h2 className="text-xl font-bold text-gray-900">Submit a Staffing Request</h2>
             <p className="mt-1.5 text-sm text-gray-500">
               Fields marked with <span className="text-danger">*</span> are required.
@@ -159,8 +167,8 @@ export default function Employers() {
               <div className="mt-6 flex items-start gap-3 rounded-lg bg-red-50 p-4 text-sm text-danger">
                 <AlertCircle size={18} className="mt-0.5 shrink-0" />
                 <p>
-                  Something went wrong while submitting your request. Please try again, or reach
-                  us directly on WhatsApp.
+                  {errorMessage ??
+                    'Something went wrong while submitting your request. Please try again, or reach us directly on WhatsApp.'}
                 </p>
               </div>
             )}
@@ -320,6 +328,7 @@ export default function Employers() {
           </Card>
         </div>
       </section>
+      </div>
     </div>
   )
 }

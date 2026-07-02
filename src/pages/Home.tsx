@@ -237,8 +237,8 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(2,6,23,0.94)_0%,rgba(15,23,42,0.88)_43%,rgba(15,23,42,0.58)_68%,rgba(2,6,23,0.24)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950 to-transparent" />
-        <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-royal/35 blur-3xl" />
-        <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-emerald/30 blur-3xl" />
+        <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-royal/35 blur-2xl sm:blur-3xl" />
+        <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-emerald/30 blur-2xl sm:blur-3xl" />
         <div className="relative mx-auto grid max-w-screen-xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-blue-100 shadow-sm backdrop-blur">
@@ -266,7 +266,7 @@ export default function Home() {
           </div>
 
           <div className="relative grid gap-5 sm:grid-cols-2">
-            <Card className="relative z-10 flex flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-xl">
+            <Card className="relative z-10 flex flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-none sm:backdrop-blur-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-royal text-white shadow-lg shadow-royal/25">
                 <Users size={22} />
               </div>
@@ -281,7 +281,7 @@ export default function Home() {
               </Button>
             </Card>
 
-            <Card className="relative z-10 flex flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-xl sm:mt-8">
+            <Card className="relative z-10 flex flex-col items-start gap-4 border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/25 backdrop-blur-none sm:mt-8 sm:backdrop-blur-xl">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald text-white shadow-lg shadow-emerald/25">
                 <Building2 size={22} />
               </div>
@@ -311,7 +311,7 @@ export default function Home() {
           />
 
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <Card className="border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-xl">
+            <Card className="border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-none sm:backdrop-blur-xl">
               <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
                 <Users size={18} className="text-blue-300" /> For Job Seekers
               </h3>
@@ -335,7 +335,7 @@ export default function Home() {
               </ol>
             </Card>
 
-            <Card className="border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-xl">
+            <Card className="border-white/10 bg-white/[0.07] p-7 shadow-2xl shadow-black/20 backdrop-blur-none sm:backdrop-blur-xl">
               <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
                 <Building2 size={18} className="text-emerald-300" /> For Employers
               </h3>
@@ -375,7 +375,7 @@ export default function Home() {
           />
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CHOOSE_US.map((item) => (
-              <Card key={item.title} className="group border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:bg-white/[0.13] hover:shadow-2xl hover:shadow-royal/10">
+              <Card key={item.title} className="group border-white/10 bg-white/[0.08] p-6 shadow-xl shadow-black/10 backdrop-blur-none transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:bg-white/[0.13] hover:shadow-2xl hover:shadow-royal/10 sm:backdrop-blur">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15 transition-colors group-hover:bg-royal">
                   <item.icon size={20} className="text-blue-200 transition-colors group-hover:text-white" />
                 </div>
@@ -401,7 +401,7 @@ export default function Home() {
             {INDUSTRIES.map((industry) => (
               <div
                 key={industry.label}
-                className="card group flex flex-col items-center gap-3 border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-emerald/30 hover:bg-white/[0.13] hover:shadow-2xl hover:shadow-emerald/10"
+                className="card group flex flex-col items-center gap-3 border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur-none transition-all duration-300 hover:-translate-y-1 hover:border-emerald/30 hover:bg-white/[0.13] hover:shadow-2xl hover:shadow-emerald/10 sm:backdrop-blur"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-light transition-colors group-hover:bg-emerald">
                   <industry.icon size={20} className="text-emerald-hover group-hover:text-white" />
@@ -423,7 +423,7 @@ export default function Home() {
             title="Common Questions"
             className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-blue-100"
           />
-          <Card className="mt-10 border-white/10 bg-white/[0.08] px-6 shadow-2xl shadow-black/20 backdrop-blur-xl [&_button]:text-white [&_p]:text-slate-300">
+          <Card className="mt-10 border-white/10 bg-white/[0.08] px-6 shadow-2xl shadow-black/20 backdrop-blur-none sm:backdrop-blur-xl">
             <FAQAccordion items={FAQ_PREVIEW} />
           </Card>
           <div className="mt-8 text-center">

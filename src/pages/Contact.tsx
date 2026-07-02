@@ -9,7 +9,7 @@ import FormTextarea from '../components/FormTextarea'
 import WhatsAppButton from '../components/WhatsAppButton'
 import InnerPageHero, { PageAccent } from '../components/InnerPageHero'
 import { validateContactForm, type FieldErrors } from '../utils/validation'
-import { submitForm } from '../utils/submitForm'
+import { FormNotConfiguredError, submitForm } from '../utils/submitForm'
 import { WHATSAPP_MESSAGES, whatsappNumber } from '../utils/whatsapp'
 
 const CONTACT_CARDS = [
@@ -50,6 +50,7 @@ export default function Contact() {
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<Status>('idle')
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   function updateField<K extends keyof typeof INITIAL_VALUES>(key: K, value: string) {
     setValues((prev) => ({ ...prev, [key]: value }))
@@ -73,12 +74,17 @@ export default function Contact() {
     formData.append('_subject', `New Enquiry: ${values.subject}`)
 
     try {
-      await submitForm(import.meta.env.VITE_CONTACT_FORM_ENDPOINT, formData)
+      await submitForm(
+        import.meta.env.VITE_CONTACT_FORM_ENDPOINT,
+        formData,
+        import.meta.env.VITE_CONTACT_ACCESS_KEY,
+      )
       setStatus('success')
       setValues(INITIAL_VALUES)
       setErrors({})
-    } catch {
+    } catch (err) {
       setStatus('error')
+      setErrorMessage(err instanceof FormNotConfiguredError ? err.message : null)
     }
   }
 
@@ -99,7 +105,7 @@ export default function Contact() {
         <SectionHeader eyebrow="Get in Touch" title="Reach Us Directly" className="[&_h2]:text-white [&_span]:bg-white/10 [&_span]:text-blue-100" />
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {CONTACT_CARDS.map((item) => (
-            <Card key={item.title} className="border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur">
+            <Card key={item.title} className="border-white/10 bg-white/[0.08] p-6 text-center shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
               <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-royal/15">
                 <item.icon size={20} className="text-blue-200" />
               </div>
@@ -120,7 +126,7 @@ export default function Contact() {
         <div className="relative mx-auto max-w-screen-xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-5">
             <div className="lg:col-span-3">
-              <Card className="border-white/60 bg-white/95 p-6 shadow-2xl shadow-black/20 backdrop-blur sm:p-10">
+              <Card className="border-white/60 bg-white/95 p-6 shadow-2xl shadow-black/20 sm:p-10">
                 <h2 className="text-xl font-bold text-gray-900">Send Us a Message</h2>
                 <p className="mt-1.5 text-sm text-gray-500">
                   Fields marked with <span className="text-danger">*</span> are required.
@@ -137,8 +143,8 @@ export default function Contact() {
                   <div className="mt-6 flex items-start gap-3 rounded-lg bg-red-50 p-4 text-sm text-danger">
                     <AlertCircle size={18} className="mt-0.5 shrink-0" />
                     <p>
-                      Something went wrong while sending your message. Please try again, or
-                      reach us directly on WhatsApp.
+                      {errorMessage ??
+                        'Something went wrong while sending your message. Please try again, or reach us directly on WhatsApp.'}
                     </p>
                   </div>
                 )}
@@ -206,7 +212,7 @@ export default function Contact() {
             </div>
 
             <div className="space-y-6 lg:col-span-2">
-              <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur">
+              <Card className="border-white/10 bg-white/[0.08] p-7 shadow-xl shadow-black/10 backdrop-blur-none sm:backdrop-blur">
                 <div className="flex items-center gap-2.5">
                   <Clock size={18} className="text-blue-200" />
                   <h3 className="text-base font-semibold text-white">Business Hours</h3>
@@ -221,7 +227,7 @@ export default function Contact() {
                 </ul>
               </Card>
 
-              <Card className="border-emerald/20 bg-emerald/15 p-7 shadow-xl shadow-emerald/10 backdrop-blur">
+              <Card className="border-emerald/20 bg-emerald/15 p-7 shadow-xl shadow-emerald/10 backdrop-blur-none sm:backdrop-blur">
                 <h3 className="text-base font-semibold text-white">Prefer WhatsApp?</h3>
                 <p className="mt-2 text-sm text-slate-300">
                   Message us directly at{' '}

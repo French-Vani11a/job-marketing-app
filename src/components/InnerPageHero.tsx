@@ -95,8 +95,8 @@ export default function InnerPageHero({
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(180deg,#020617_0%,#0f172a_62%,#101827_100%)]">
       <div className={`absolute inset-0 bg-gradient-to-br ${ACCENT_CLASS[accent]} opacity-80`} />
-      <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-royal/30 blur-3xl" />
-      <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-emerald/25 blur-3xl" />
+      <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-royal/30 blur-2xl sm:blur-3xl" />
+      <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-emerald/25 blur-2xl sm:blur-3xl" />
       <PageAccent variant={accent === 'gold' ? 'badge' : 'network'} position="right" />
       <div className="relative mx-auto max-w-screen-xl px-4 py-16 text-center sm:px-6 sm:py-20">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-blue-100 shadow-sm backdrop-blur">

@@ -67,11 +67,11 @@ export default function FAQ() {
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#101827_0%,#0f172a_55%,#020617_100%)] py-14 sm:py-20">
         <PageAccent variant="bubbles" position="right" />
         <div className="relative mx-auto max-w-screen-md px-4 sm:px-6">
-        <Card className="border-white/10 bg-white/[0.08] px-6 shadow-2xl shadow-black/20 backdrop-blur-xl sm:px-8 [&_button]:text-white [&_p]:text-slate-300">
+        <Card className="border-white/10 bg-white/[0.08] px-6 shadow-2xl shadow-black/20 backdrop-blur-none sm:px-8 sm:backdrop-blur-xl">
           <FAQAccordion items={FAQ_ITEMS} />
         </Card>
 
-        <Card className="mt-10 flex flex-col items-center gap-4 border-white/10 bg-white/[0.08] p-8 text-center shadow-xl shadow-black/10 backdrop-blur sm:flex-row sm:justify-between sm:text-left">
+        <Card className="mt-10 flex flex-col items-center gap-4 border-white/10 bg-white/[0.08] p-8 text-center shadow-xl shadow-black/10 backdrop-blur-none sm:flex-row sm:justify-between sm:text-left sm:backdrop-blur">
           <div>
             <SectionHeader title="Still have questions?" align="left" className="[&_h2]:text-white" />
             <p className="mt-2 text-sm text-slate-300">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
@@ -15,6 +15,21 @@ const NAV_LINKS = [
 
 export default function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [])
 
   return (
     <header className="sticky top-0 z-40 h-14 border-b border-gray-100 bg-white shadow-sm">
@@ -54,28 +69,39 @@ export default function TopNav() {
         </button>
       </div>
 
-      {isMenuOpen && (
-        <div className="border-t border-gray-100 bg-white px-4 py-4 shadow-sm lg:hidden">
-          <nav className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                onClick={() => setIsMenuOpen(false)}
-                className={({ isActive }) =>
-                  `${isActive ? 'nav-pill-active' : 'nav-pill-inactive'} w-full text-center`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="mt-4">
-            <WhatsAppButton message={WHATSAPP_MESSAGES.general} label="WhatsApp Us" className="w-full" />
-          </div>
+      <div
+        onClick={() => setIsMenuOpen(false)}
+        aria-hidden="true"
+        className={`fixed inset-x-0 bottom-0 top-14 z-30 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          isMenuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      <div
+        className={`fixed right-0 top-14 z-40 flex max-h-[calc(100vh-3.5rem)] w-72 max-w-[80%] transform flex-col overflow-hidden rounded-bl-2xl border-l border-b border-gray-100 bg-white/90 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out lg:hidden ${
+          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <nav className="flex flex-col gap-1 overflow-y-auto p-4">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              onClick={() => setIsMenuOpen(false)}
+              className={({ isActive }) =>
+                `${isActive ? 'nav-pill-active' : 'nav-pill-inactive'} w-full text-center`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="p-4 pt-0">
+          <WhatsAppButton message={WHATSAPP_MESSAGES.general} label="WhatsApp Us" className="w-full" />
         </div>
-      )}
+      </div>
     </header>
   )
 }
